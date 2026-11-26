@@ -1,0 +1,188 @@
+「SkinTypeチェック」パッケージ部分の1つ目です。
+この定義内で「SkinType」を取得します。
+
+以下ソースを導入したいシナリオの本体側に<Expression>で始まる変数を登録し
+「Package」フォルダに空のxmlを1つ作成し用意し貼り付けてください。
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Package dataVersion="5">
+<Property>
+<Id>20</Id>
+<Name>Py\Skin</Name>
+</Property>
+<Events>
+<Event>
+<Contents>
+<ContentsLine>
+<Start name="パッケージイベント"/>
+<Branch type="Gossip" gossip="Setting_ok"/>
+<Talk type="Message" name="×" boundarycheck="True" path="">
+<Text>\n拠点情報を確認しています。\n少々お待ちください\n</Text>
+</Talk>
+<Wait value="20"/>
+<Call type="Start" call="登録"/>
+</ContentsLine>
+<ContentsLine>
+<Start name="登録"/>
+<Branch type="Variant">
+<Expression>@"skincheck\Py\SkinType" = "MedievalFantasy"</Expression>
+<Contents>
+<Link type="Start" name="○" link="MF"/>
+<Branch type="Variant" name="×">
+<Expression>@"skincheck\Py\SkinType" = "Modern" or @"skincheck\Py\SkinType" = "School or @"skincheck\Py\SkinType" = "Cop""</Expression>
+<Contents>
+<ContentsLine>
+<Set type="Flag" name="○" flag="skincheck\Mode" value="True"/>
+<Link type="Start" link="Modern"/>
+</ContentsLine>
+<Branch type="Variant" name="×">
+<Expression>@"skincheck\Py\SkinType" = "Monsters"</Expression>
+<Contents>
+<Link type="Start" name="○" link="Monster"/>
+<Link type="Start" name="×" link="ete"/>
+</Contents>
+</Branch>
+</Contents>
+</Branch>
+</Contents>
+</Branch>
+</ContentsLine>
+<ContentsLine>
+<Start name="Monster"/>
+<Branch type="Coupon" targets="Random" coupon="＠ＳDarktrive" matchingtype="Or">
+<Contents>
+<ContentsLine>
+<Get type="Gossip" name="○" gossip="Story：MedievalFantasy"/>
+<Get type="Gossip" gossip="Valiant_Monster"/>
+<Get type="Gossip" gossip="Setting_ok"/>
+<Set type="Variant" variant="skincheck\Py\SkinNemu">
+<Expression>"Darktrive"</Expression>
+</Set>
+</ContentsLine>
+<ContentsLine>
+<Get type="Gossip" name="×" gossip="Story：MedievalFantasy"/>
+<Get type="Gossip" gossip="Valiant_Monster"/>
+<Get type="Gossip" gossip="Setting_ok"/>
+<Set type="Variant" variant="skincheck\Py\SkinNemu">
+<Expression>"Monster"</Expression>
+</Set>
+</ContentsLine>
+</Contents>
+</Branch>
+</ContentsLine>
+<ContentsLine>
+<Start name="ete"/>
+<Branch type="Variant">
+<Expression>@"skincheck\Py\SkinType" = "Oedo"</Expression>
+<Contents>
+<ContentsLine>
+<Get type="Gossip" name="○" gossip="Story：MedievalFantasy"/>
+<Get type="Gossip" gossip="Valiant_Adv_edo"/>
+<Set type="Variant" variant="skincheck\Py\SkinNemu">
+<Expression>@"skincheck\Py\SkinType"</Expression>
+</Set>
+</ContentsLine>
+<ContentsLine>
+<Branch type="Variant" name="×">
+<Expression>@"skincheck\Py\SkinType" = "ScienceFiction"</Expression>
+</Branch>
+<Get type="Gossip" name="○" gossip="Story：MedievalFantasy"/>
+<Get type="Gossip" gossip="Exevent：SFバリアント"/>
+<Set type="Variant" variant="skincheck\Py\SkinNemu">
+<Expression>@"skincheck\Py\SkinType"</Expression>
+</Set>
+</ContentsLine>
+</Contents>
+</Branch>
+</ContentsLine>
+<ContentsLine>
+<Start name="Modern"/>
+<Branch type="Coupon" targets="Party" coupon="＠ＳLiarMenace" matchingtype="Or">
+<Contents>
+<ContentsLine>
+<Get type="Gossip" name="○" gossip="Story：LiarMenace"/>
+<Set type="Variant" variant="skincheck\Py\SkinNemu">
+<Expression>"LiarMenace"</Expression>
+</Set>
+</ContentsLine>
+<Branch type="Coupon" name="×" targets="Party" matchingtype="Or">
+<Coupons>
+<Coupon>＠S-and-D</Coupon>
+<Coupon>＠ＳModernReboot</Coupon>
+<Coupon>＿S-and-D</Coupon>
+<Coupon>＿ＳModernReboot</Coupon>
+</Coupons>
+<Contents>
+<ContentsLine>
+<Get type="Gossip" name="○" gossip="Story：LiarMenace"/>
+<Set type="Variant" variant="skincheck\Py\SkinNemu">
+<Expression>"Seeker-and-Detective"</Expression>
+</Set>
+</ContentsLine>
+<ContentsLine>
+<Get type="Gossip" name="×" gossip="Story：LiarMenace.RISKY"/>
+<Branch type="Variant">
+<Expression>@"skincheck\Py\SkinType" = "School"</Expression>
+<Contents>
+<ContentsLine>
+<Get type="Gossip" name="○" gossip="Valiant_Student"/>
+<Set type="Variant" variant="skincheck\Py\SkinNemu">
+<Expression>@"skincheck\Py\SkinType"</Expression>
+</Set>
+</ContentsLine>
+<Set type="Variant" name="×" variant="skincheck\Py\SkinNemu">
+<Expression>@"skincheck\Py\SkinType"</Expression>
+</Set>
+</Contents>
+</Branch>
+</ContentsLine>
+</Contents>
+</Branch>
+</Contents>
+</Branch>
+</ContentsLine>
+<ContentsLine>
+<Start name="MF"/>
+<Branch type="Coupon" targets="Selected" coupon="＠ＳAtWS">
+<Contents>
+<ContentsLine>
+<Get type="Gossip" name="○" gossip="Skin_AtWS"/>
+<Set type="Flag" flag="skincheck\00.Mode-sp" value="True"/>
+</ContentsLine>
+<Branch type="Coupon" name="×" targets="Random" matchingtype="Or">
+<Coupons>
+<Coupon>＿BloodWirth</Coupon>
+<Coupon>＠ＳBloodWirth Version.1.4 Only</Coupon>
+</Coupons>
+<Contents>
+<ContentsLine>
+<Get type="Gossip" name="○" gossip="Story：MedievalFantasy"/>
+<Get type="Gossip" gossip="Valiant_Adv_Blood"/>
+<Set type="Variant" variant="skincheck\Py\SkinNemu">
+<Expression>"BloodWirth"</Expression>
+</Set>
+</ContentsLine>
+<Branch type="Coupon" name="×" targets="Random" coupon="＠ＳJUDGMENT">
+<Contents>
+<ContentsLine>
+<Get type="Gossip" name="○" gossip="Story：MedievalFantasy"/>
+<Get type="Gossip" gossip="Valiant_Adventurer"/>
+<Set type="Variant" variant="skincheck\Py\SkinNemu">
+<Expression>"JUDGMENT"</Expression>
+</Set>
+</ContentsLine>
+<ContentsLine>
+<Get type="Gossip" name="×" gossip="Story：MedievalFantasy"/>
+<Get type="Gossip" gossip="Valiant_Adventurer"/>
+</ContentsLine>
+</Contents>
+</Branch>
+</Contents>
+</Branch>
+</Contents>
+</Branch>
+</ContentsLine>
+</Contents>
+</Event>
+</Events>
+</Package>

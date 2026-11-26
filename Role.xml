@@ -1,0 +1,210 @@
+「SkinTypeチェック」一式の2つ目です。
+この定義内で「SkinCheck」で獲得した[Type]に合わせた。
+
+以下ソースを導入したいシナリオの本体側に<Expression>で始まる変数を登録し
+「Package」フォルダに空のxmlを1つ作成し用意し貼り付けてください。
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Package dataVersion="5">
+<Property>
+<Id>22</Id>
+<Name>Py\Role</Name>
+</Property>
+<Events>
+<Event>
+<Contents>
+<ContentsLine>
+<Start name="パッケージイベント"/>
+<Call type="Start" call="-周回可能なスキン"/>
+<Call type="Start" call="MF"/>
+<Call type="Start" call="Moden-nor"/>
+<Call type="Start" call="-School"/>
+<Call type="Start" call="Monster"/>
+<Link type="Start" link="Oedo"/>
+</ContentsLine>
+<Start name="-周回可能なスキン"/>
+<Start name="-固定"/>
+<ContentsLine>
+<Start name="MF"/>
+<Check type="Step" step="skincheck\Py\Story" value="0" comparison="="/>
+<Check type="Variant" comment="SikiTypeを獲得
+">
+<Expression>@"skincheck\Py\SkinType" = "MedievalFantasy"</Expression>
+</Check>
+<Call type="Start" comment="個別対応の設定
+" call="MF-Blood"/>
+<Link type="Start" link="MF-基本"/>
+</ContentsLine>
+<ContentsLine>
+<Start name="MF-Blood"/>
+<Branch type="Gossip" gossip="Valiant_Adv_Blood"/>
+<Set type="Variant" name="○" variant="Talk\Setup\role">
+<Expression>"Adventurer for Bood"</Expression>
+</Set>
+</ContentsLine>
+<ContentsLine>
+<Start name="MF-基本"/>
+<Branch type="Gossip" gossip="Valiant_Adventurer"/>
+<Set type="Variant" name="○" variant="Talk\Setup\role">
+<Expression>"Adventurer"</Expression>
+</Set>
+</ContentsLine>
+<ContentsLine>
+<Start name="Moden-nor"/>
+<Check type="Step" step="skincheck\Py\Story" value="0" comparison="="/>
+<Check type="Variant" comment="SikiTypeを獲得
+">
+<Expression>@"skincheck\Py\SkinType" = "Modern"</Expression>
+</Check>
+<Branch type="Gossip" gossip="Valiant_Detective"/>
+<Branch type="Gossip" name="○" gossip="Valiant_Student">
+<Contents>
+<ContentsLine>
+<Set type="Variant" name="×" variant="Talk\Setup\role">
+<Expression>"Detective"</Expression>
+</Set>
+<Link type="Start" link="→事務所/所長/探究者"/>
+</ContentsLine>
+<ContentsLine>
+<Set type="Variant" name="○" variant="Talk\Setup\role">
+<Expression>"Detective for Student"</Expression>
+</Set>
+<Set type="Variant" variant="skincheck\Py\Yado_Master">
+<Expression>"所長"</Expression>
+</Set>
+<Set type="Variant" variant="skincheck\Py\Yado_PC">
+<Expression>"職員"</Expression>
+</Set>
+<Set type="Variant" variant="skincheck\Py\Yado_Home">
+<Expression>"事務所"</Expression>
+</Set>
+<Set type="Flag" flag="skincheck\Mode" value="True"/>
+</ContentsLine>
+</Contents>
+</Branch>
+</ContentsLine>
+<ContentsLine>
+<Start name="→事務所/所長/探究者"/>
+<Set type="Variant" variant="skincheck\Py\Yado_Master">
+<Expression>"所長"</Expression>
+</Set>
+<Set type="Variant" variant="skincheck\Py\Yado_PC">
+<Expression>"探究者"</Expression>
+</Set>
+<Set type="Variant" variant="skincheck\Py\Yado_Home">
+<Expression>"事務所"</Expression>
+</Set>
+<Set type="Step" step="skincheck\Py\Story" value="6"/>
+<Set type="Step" step="skincheck\Py\valiant" value="4"/>
+<Set type="Flag" flag="skincheck\Mode" value="True"/>
+</ContentsLine>
+<ContentsLine>
+<Start name="-School"/>
+<Check type="Step" step="skincheck\Py\Story" value="0" comparison="="/>
+<Check type="Variant" comment="SikiTypeを獲得
+">
+<Expression>@"skincheck\Py\SkinType" = "School"</Expression>
+</Check>
+<Branch type="Gossip" gossip="Valiant_Student">
+<Contents>
+<Branch type="Gossip" name="○" gossip="Valiant_Detective">
+<Contents>
+<ContentsLine>
+<Set type="Step" name="×" step="skincheck\Py\Story" value="4"/>
+<Set type="Step" step="skincheck\Py\valiant" value="6"/>
+<Set type="Variant" variant="Talk\Setup\role">
+<Expression>"Student"</Expression>
+</Set>
+<Set type="Variant" variant="skincheck\Py\Yado_Master">
+<Expression>"学長"</Expression>
+</Set>
+<Set type="Variant" variant="skincheck\Py\Yado_PC">
+<Expression>"生徒"</Expression>
+</Set>
+<Set type="Variant" variant="skincheck\Py\Yado_Home">
+<Expression>"学園"</Expression>
+</Set>
+</ContentsLine>
+<ContentsLine>
+<Set type="Step" name="○" step="skincheck\Py\Story" value="5"/>
+<Set type="Step" step="Classic\ValiantCheck\valiant" value="7"/>
+<Set type="Flag" flag="skincheck\01.Mode-Sch" value="True"/>
+<Set type="Variant" variant="Talk\Setup\role">
+<Expression>"Detective for Student"</Expression>
+</Set>
+<Set type="Variant" variant="skincheck\Py\Yado_Master">
+<Expression>"所長"</Expression>
+</Set>
+<Set type="Variant" variant="skincheck\Py\Yado_PC">
+<Expression>"職員"</Expression>
+</Set>
+<Set type="Variant" variant="skincheck\Py\Yado_Home">
+<Expression>"事務所"</Expression>
+</Set>
+<Set type="Flag" flag="skincheck\Mode" value="True"/>
+</ContentsLine>
+</Contents>
+</Branch>
+<ContentsLine>
+<Branch type="Gossip" name="×" gossip="ｓ学園バリアント"/>
+<Set type="Step" name="○" step="skincheck\Py\Story" value="4"/>
+<Set type="Step" step="skincheck\Py\valiant" value="6"/>
+<Set type="Variant" variant="Talk\Setup\role">
+<Expression>"Student"</Expression>
+</Set>
+<Set type="Variant" variant="skincheck\Py\Yado_Master">
+<Expression>"学長"</Expression>
+</Set>
+<Set type="Variant" variant="skincheck\Py\Yado_PC">
+<Expression>"生徒"</Expression>
+</Set>
+<Set type="Variant" variant="skincheck\Py\Yado_Home">
+<Expression>"学園"</Expression>
+</Set>
+<Set type="Flag" flag="skincheck\Mode" value="True"/>
+</ContentsLine>
+</Contents>
+</Branch>
+</ContentsLine>
+<ContentsLine>
+<Start name="Monster"/>
+<Check type="Step" step="skincheck\Py\Story" value="0" comparison="="/>
+<Branch type="Gossip" gossip="Valiant_Monster"/>
+<Set type="Step" name="○" step="skincheck\Py\Story" value="7"/>
+<Set type="Step" step="skincheck\Py\valiant" value="8"/>
+<Set type="Variant" variant="Talk\Setup\role">
+<Expression>"Monster"</Expression>
+</Set>
+<Set type="Variant" variant="skincheck\Py\Yado_Master">
+<Expression>"長老"</Expression>
+</Set>
+<Set type="Variant" variant="skincheck\Py\Yado_PC">
+<Expression>"仲間"</Expression>
+</Set>
+<Set type="Variant" variant="skincheck\Py\Yado_Home">
+<Expression>"森のたまり場"</Expression>
+</Set>
+</ContentsLine>
+<ContentsLine>
+<Start name="Oedo"/>
+<Check type="Step" step="skincheck\Py\Story" value="0" comparison="="/>
+<Branch type="Gossip" gossip="Valiant_Monster"/>
+<Set type="Step" name="○" step="skincheck\Py\Story" value="8"/>
+<Set type="Step" step="skincheck\Py\valiant" value="9"/>
+<Set type="Variant" variant="Talk\Setup\role">
+<Expression>"Monster"</Expression>
+</Set>
+<Set type="Variant" variant="skincheck\Py\Yado_Master">
+<Expression>"長老"</Expression>
+</Set>
+<Set type="Variant" variant="skincheck\Py\Yado_PC">
+<Expression>"仲間"</Expression>
+</Set>
+<Set type="Variant" variant="skincheck\Py\Yado_Home">
+<Expression>"森のたまり場"</Expression>
+</Set>
+</ContentsLine>
+</Contents>
+</Event>
+</Events>
+</Package>

@@ -1,0 +1,893 @@
+「SkinTypeチェック」+「くろこ式口調確認設定」画面です。。
+この定義内で事前に設定してある「Package：SkinCheck→Role」を呼び出していきます。
+
+以下ソースを導入したいシナリオの本体側に<Expression>で始まる変数を登録し
+「Area」フォルダに空のxmlを1つ作成し用意し貼り付けてください。
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Area dataVersion="5">
+<Property>
+<Id>1</Id>
+<Name>start_py-ToenConf</Name>
+</Property>
+<PlayerCardEvents>
+<Events/>
+</PlayerCardEvents>
+<BgImages>
+<BgImage mask="False">
+<ImagePath/>
+<Flag/>
+<Location left="0" top="0"/>
+<Size width="632" height="420"/>
+</BgImage>
+<BgImage smoothing="Default" mask="False">
+<ImagePath>Black.bmp</ImagePath>
+<Flag>skincheck\暗幕</Flag>
+<Location left="0" top="0"/>
+<Size width="632" height="420"/>
+<Layer>201</Layer>
+</BgImage>
+<BgImage smoothing="Default" mask="False">
+<ImagePath>MapOfWirth.png</ImagePath>
+<Flag>skincheck\設定画面</Flag>
+<Location left="0" top="0"/>
+<Size width="632" height="420"/>
+</BgImage>
+<BgImage smoothing="Default" mask="False">
+<ImagePath>Background/AdventurersInn2_w.jpg</ImagePath>
+<Flag>skincheck\設定画面</Flag>
+<Location left="20" top="15"/>
+<Size width="400" height="200"/>
+</BgImage>
+<BgImage smoothing="Default" mask="True">
+<ImagePath>Background/AdventurersFrame_w.png</ImagePath>
+<Flag>skincheck\設定画面</Flag>
+<Location left="20" top="15"/>
+<Size width="400" height="200"/>
+</BgImage>
+</BgImages>
+<MenuCards spreadtype="Custom">
+<MenuCard>
+<Property>
+<Name>シナリオ開始</Name>
+<ImagePath/>
+<Description/>
+<Flag/>
+<Location left="535" top="90"/>
+<Size scale="100%"/>
+</Property>
+<Events>
+<Event>
+<Ignitions>
+<Number>1</Number>
+<KeyCodes/>
+</Ignitions>
+<Contents>
+<ContentsLine>
+<Start name="クリック_Py"/>
+<Branch type="Step" step="skincheck\Py\valiant" value="3">
+<Contents>
+<ContentsLine>
+<Hide type="Party" name="○"/>
+<Change type="Area" id="2" transition="Default" transitionspeed="5"/>
+</ContentsLine>
+<ContentsLine>
+<Call type="Start" name="×" call="AtWS/CREATE起動設定"/>
+<Link type="Start" link=""/>
+</ContentsLine>
+</Contents>
+</Branch>
+</ContentsLine>
+<ContentsLine>
+<Start name="AtWS/CREATE起動設定"/>
+<Play type="Sound" comment="劇団員と愛読家の場合、講読するストーリーを選択させる
+" path="使用（本）.wav" channel="0" volume="100" loopcount="1" fadein="0"/>
+<Talk type="Message" path="">
+<Text>登場人物の設定はどうしますか？\n</Text>
+<Contents>
+<Set type="Step" name="冒険者たち" step="skincheck\Py\Story" value="3"/>
+<Set type="Step" name="学生" step="skincheck\Py\Story" value="4"/>
+<Set type="Step" name="学生探偵" step="skincheck\Py\Story" value="4"/>
+<Set type="Step" name="探究者/探偵" step="skincheck\Py\Story" value="6"/>
+<ContentsLine>
+<Set type="Step" name="便利屋総会職員" step="skincheck\Py\Story" value="6"/>
+<Link type="Start" link="所属どこよ？"/>
+</ContentsLine>
+</Contents>
+</Talk>
+</ContentsLine>
+<ContentsLine>
+<Start name="所属どこよ？"/>
+<Talk type="Message" comment="さらに分岐がある場合に呼び出し。
+9ルートを超える場合の周回カウントは、多重ステップ処理になるため注意
+" path="">
+<Text>「$Classic\\ValiantCheck\\Story$」で、\n登場人物たちは・・・・、\n</Text>
+<Contents>
+<Set type="Step" name="探偵事務所等の所属職員" step="Classic\ValiantCheck\Position" value="3"/>
+<Set type="Step" name="便利屋所属の職員" step="Classic\ValiantCheck\Position" value="5"/>
+<Set type="Step" name="学会所属の職員" step="Classic\ValiantCheck\Story" value="4"/>
+<Set type="Step" name="存在を隠して活動している機密職員" step="Classic\ValiantCheck\Position" value="8"/>
+<Set type="Step" name="特別防衛事業者団体所属" step="Classic\ValiantCheck\Position" value="7"/>
+<Set type="Step" name="？？？" step="Classic\ValiantCheck\Position" value="9"/>
+</Contents>
+</Talk>
+</ContentsLine>
+<ContentsLine>
+<Start name="設定確認"/>
+<Branch type="Step" step="Classic\ValiantCheck\Story" value="6"/>
+<Talk type="Message" name="○" path="">
+<Text>\n「$Classic\\ValiantCheck\\Story$」で、\n「$Classic\\ValiantCheck\\Position$」\nに\n</Text>
+</Talk>
+<Branch type="Coupon" name="する" targets="Selected" coupon=""/>
+</ContentsLine>
+</Contents>
+</Event>
+</Events>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">二人称：@Talk\Display\CallYou_PC1@</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC1_You</Flag>
+<Location left="14" top="225"/>
+<Size scale="100%"/>
+</Property>
+<Events/>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">二人称：不明</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC1_You-unknown</Flag>
+<Location left="14" top="225"/>
+<Size scale="100%"/>
+</Property>
+<Events/>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">一人称：@Talk\Display\Callme_PC1@</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC1_Me</Flag>
+<Location left="14" top="245"/>
+<Size scale="100%"/>
+</Property>
+<Events/>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">一人称：不明</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC1_Me-unknown</Flag>
+<Location left="14" top="245"/>
+<Size scale="100%"/>
+</Property>
+<Events/>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">@Talk\Display\Toen_PC1@口調</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC1_Toen</Flag>
+<Location left="14" top="265"/>
+<Size scale="100%"/>
+</Property>
+<Events>
+<Event>
+<Ignitions>
+<Number>1</Number>
+<KeyCodes/>
+</Ignitions>
+<Contents>
+<ContentsLine>
+<Start name="＿１"/>
+<Branch type="Coupon" targets="Random" coupon="＿１"/>
+<Call type="Package" name="○" call="36"/>
+</ContentsLine>
+</Contents>
+</Event>
+</Events>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name>不明</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC1_Toen-unknown</Flag>
+<Location left="14" top="265"/>
+<Size scale="100%"/>
+</Property>
+<Events>
+<Event>
+<Ignitions>
+<Number>1</Number>
+<KeyCodes/>
+</Ignitions>
+<Contents>
+<ContentsLine>
+<Start name="＿１"/>
+<Branch type="Coupon" targets="Random" coupon="＿１"/>
+<Call type="Package" name="○" call="36"/>
+</ContentsLine>
+</Contents>
+</Event>
+</Events>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">二人称：@Talk\Display\CallYou_PC2@</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC2_You</Flag>
+<Location left="118" top="225"/>
+<Size scale="100%"/>
+</Property>
+<Events/>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">二人称：不明</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC2_Me-unknown</Flag>
+<Location left="118" top="225"/>
+<Size scale="100%"/>
+</Property>
+<Events/>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">一人称：@Talk\Display\Callme_PC2@</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC2_Me</Flag>
+<Location left="118" top="245"/>
+<Size scale="100%"/>
+</Property>
+<Events/>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">一人称：不明</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC2_Me-unknown</Flag>
+<Location left="118" top="245"/>
+<Size scale="100%"/>
+</Property>
+<Events/>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">@Talk\Display\Toen_PC2@口調</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC2_Toen</Flag>
+<Location left="118" top="265"/>
+<Size scale="100%"/>
+</Property>
+<Events>
+<Event>
+<Ignitions>
+<Number>1</Number>
+<KeyCodes/>
+</Ignitions>
+<Contents>
+<ContentsLine>
+<Start name="＿２"/>
+<Branch type="Coupon" targets="Random" coupon="＿２"/>
+<Call type="Package" name="○" call="36"/>
+</ContentsLine>
+</Contents>
+</Event>
+</Events>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name>不明</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC2_Toen-unknown</Flag>
+<Location left="118" top="265"/>
+<Size scale="100%"/>
+</Property>
+<Events>
+<Event>
+<Ignitions>
+<Number>1</Number>
+<KeyCodes/>
+</Ignitions>
+<Contents>
+<ContentsLine>
+<Start name="＿２"/>
+<Branch type="Coupon" targets="Random" coupon="＿２"/>
+<Call type="Package" name="○" call="36"/>
+</ContentsLine>
+</Contents>
+</Event>
+</Events>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">二人称：@Talk\Display\CallYou_PC3@</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC3_You</Flag>
+<Location left="221" top="225"/>
+<Size scale="100%"/>
+</Property>
+<Events/>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">二人称：不明</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC3_You-unknown</Flag>
+<Location left="221" top="225"/>
+<Size scale="100%"/>
+</Property>
+<Events/>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">一人称：@Talk\Display\Callme_PC3@</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC3_Me</Flag>
+<Location left="221" top="245"/>
+<Size scale="100%"/>
+</Property>
+<Events/>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">一人称：不明</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC3_Me-unknown</Flag>
+<Location left="221" top="245"/>
+<Size scale="100%"/>
+</Property>
+<Events/>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">@Talk\Display\Toen_PC3@口調</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC3_Toen</Flag>
+<Location left="221" top="265"/>
+<Size scale="100%"/>
+</Property>
+<Events>
+<Event>
+<Ignitions>
+<Number>1</Number>
+<KeyCodes/>
+</Ignitions>
+<Contents>
+<ContentsLine>
+<Start name="＿３"/>
+<Branch type="Coupon" targets="Random" coupon="＿３"/>
+<Call type="Package" name="○" call="36"/>
+</ContentsLine>
+</Contents>
+</Event>
+</Events>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name>不明</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC3_Toen-unknown</Flag>
+<Location left="221" top="265"/>
+<Size scale="100%"/>
+</Property>
+<Events>
+<Event>
+<Ignitions>
+<Number>1</Number>
+<KeyCodes/>
+</Ignitions>
+<Contents>
+<ContentsLine>
+<Start name="＿３"/>
+<Branch type="Coupon" targets="Random" coupon="＿３"/>
+<Call type="Package" name="○" call="36"/>
+</ContentsLine>
+</Contents>
+</Event>
+</Events>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">二人称：@Talk\Display\CallYou_PC4@</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC4_You</Flag>
+<Location left="325" top="225"/>
+<Size scale="100%"/>
+</Property>
+<Events/>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">二人称：不明</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC4_You-unknown</Flag>
+<Location left="325" top="225"/>
+<Size scale="100%"/>
+</Property>
+<Events/>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">一人称：@Talk\Display\Callme_PC4@</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC4_Me</Flag>
+<Location left="325" top="245"/>
+<Size scale="100%"/>
+</Property>
+<Events/>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">一人称：不明</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC4_Me-unknown</Flag>
+<Location left="325" top="245"/>
+<Size scale="100%"/>
+</Property>
+<Events/>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">@Talk\Display\Toen_PC4@口調</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC4_Toen</Flag>
+<Location left="325" top="265"/>
+<Size scale="100%"/>
+</Property>
+<Events>
+<Event>
+<Ignitions>
+<Number>1</Number>
+<KeyCodes/>
+</Ignitions>
+<Contents>
+<ContentsLine>
+<Start name="＿４"/>
+<Branch type="Coupon" targets="Random" coupon="＿４"/>
+<Call type="Package" name="○" call="36"/>
+</ContentsLine>
+</Contents>
+</Event>
+</Events>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name>不明</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC4_Toen-unknown</Flag>
+<Location left="325" top="265"/>
+<Size scale="100%"/>
+</Property>
+<Events>
+<Event>
+<Ignitions>
+<Number>1</Number>
+<KeyCodes/>
+</Ignitions>
+<Contents>
+<ContentsLine>
+<Start name="＿４"/>
+<Branch type="Coupon" targets="Random" coupon="＿４"/>
+<Call type="Package" name="○" call="36"/>
+</ContentsLine>
+</Contents>
+</Event>
+</Events>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">二人称：@Talk\Display\CallYou_PC5@</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC5_You</Flag>
+<Location left="430" top="225"/>
+<Size scale="100%"/>
+</Property>
+<Events/>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">二人称：不明</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC5_You-unknown</Flag>
+<Location left="430" top="225"/>
+<Size scale="100%"/>
+</Property>
+<Events/>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">一人称：@Talk\Display\Callme_PC5@</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC5_Me</Flag>
+<Location left="430" top="245"/>
+<Size scale="100%"/>
+</Property>
+<Events/>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">一人称：不明</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC5_Me-unknown</Flag>
+<Location left="430" top="245"/>
+<Size scale="100%"/>
+</Property>
+<Events/>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">@Talk\Display\Toen_PC5@口調</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC5_Toen</Flag>
+<Location left="430" top="265"/>
+<Size scale="100%"/>
+</Property>
+<Events>
+<Event>
+<Ignitions>
+<Number>1</Number>
+<KeyCodes/>
+</Ignitions>
+<Contents>
+<ContentsLine>
+<Start name="＿５"/>
+<Branch type="Coupon" targets="Random" coupon="＿５"/>
+<Call type="Package" name="○" call="36"/>
+</ContentsLine>
+</Contents>
+</Event>
+</Events>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name>不明</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC5_Toen-unknown</Flag>
+<Location left="430" top="265"/>
+<Size scale="100%"/>
+</Property>
+<Events>
+<Event>
+<Ignitions>
+<Number>1</Number>
+<KeyCodes/>
+</Ignitions>
+<Contents>
+<ContentsLine>
+<Start name="＿５"/>
+<Branch type="Coupon" targets="Random" coupon="＿５"/>
+<Call type="Package" name="○" call="36"/>
+</ContentsLine>
+</Contents>
+</Event>
+</Events>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">二人称：@Talk\Display\CallYou_PC6@</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC6_You</Flag>
+<Location left="534" top="225"/>
+<Size scale="100%"/>
+</Property>
+<Events/>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">二人称：不明</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC6_You-unknown</Flag>
+<Location left="534" top="225"/>
+<Size scale="100%"/>
+</Property>
+<Events/>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">一人称：@Talk\Display\Callme_PC6@</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC6_Me</Flag>
+<Location left="534" top="245"/>
+<Size scale="100%"/>
+</Property>
+<Events/>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">一人称：不明</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC6_Me-unknown</Flag>
+<Location left="534" top="245"/>
+<Size scale="100%"/>
+</Property>
+<Events/>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name spchars="true">@Talk\Display\Toen_PC6@口調</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC6_Toen</Flag>
+<Location left="534" top="265"/>
+<Size scale="100%"/>
+</Property>
+<Events>
+<Event>
+<Ignitions>
+<Number>1</Number>
+<KeyCodes/>
+</Ignitions>
+<Contents>
+<ContentsLine>
+<Start name="＿６"/>
+<Branch type="Coupon" targets="Random" coupon="＿６"/>
+<Call type="Package" name="○" call="36"/>
+</ContentsLine>
+</Contents>
+</Event>
+</Events>
+</MenuCard>
+<MenuCard>
+<Property>
+<Name>不明</Name>
+<ImagePath/>
+<Description/>
+<Flag>Talk\Display\PC6_Toen-unknown</Flag>
+<Location left="534" top="265"/>
+<Size scale="100%"/>
+</Property>
+<Events>
+<Event>
+<Ignitions>
+<Number>1</Number>
+<KeyCodes/>
+</Ignitions>
+<Contents>
+<ContentsLine>
+<Start name="＿６"/>
+<Branch type="Coupon" targets="Random" coupon="＿６"/>
+<Call type="Package" name="○" call="36"/>
+</ContentsLine>
+</Contents>
+</Event>
+</Events>
+</MenuCard>
+</MenuCards>
+<Events>
+<Event>
+<Ignitions>
+<Number>1</Number>
+<KeyCodes/>
+</Ignitions>
+<Contents>
+<ContentsLine>
+<Start name="到着"/>
+<Call type="Start" call="check_Skin"/>
+<Call type="Start" call="check_人数"/>
+<Check type="Flag" flag="skincheck\人数指定"/>
+<Set type="Variant" variant="skincheck\Py\SkinType">
+<Expression>SKINTYPE()</Expression>
+</Set>
+<Call type="Package" comment="ゴシップクーポンやスキン名クーポンでの判定
+" call="20"/>
+<Call type="Start" call="周回処理"/>
+<Call type="Start" call="setup"/>
+<Branch type="Flag" flag="skincheck\リトライ">
+<Contents>
+<ContentsLine>
+<Call type="Start" name="×" call="免責事項"/>
+<Link type="Start" link="check"/>
+</ContentsLine>
+<ContentsLine>
+<Call type="Start" name="○" call="リトライ"/>
+<Link type="Start" link="check"/>
+</ContentsLine>
+</Contents>
+</Branch>
+</ContentsLine>
+<Start name="リトライ"/>
+<ContentsLine>
+<Start name="setup"/>
+<Call type="Package" comment="1の処理で一致しなかった場合、能力型判定
+" call="1"/>
+<Call type="Package" comment="スキンorバリアントが確定し、各拠点設定とStory読み込み用のゴシップを付与
+(Ep.シリーズの01.Storyと02.Role）
+" call="22"/>
+</ContentsLine>
+<ContentsLine>
+<Start name="check"/>
+<Call type="Package" comment="所有クーポンなどで背景が変わる場合にどうぞ
+" call="23"/>
+<Call type="Package" call="33"/>
+<Call type="Package" call="34"/>
+<Call type="Package" call="35"/>
+<Call type="Package" call="24"/>
+<Call type="Package" call="25"/>
+<Call type="Package" comment="特殊設定ありの場合のみ
+" call="26"/>
+<Set type="Flag" flag="skincheck\設定画面" value="True"/>
+<Set type="Flag" flag="skincheck\暗幕" value="False"/>
+<Redisplay transition="Blinds" transitionspeed="5"/>
+</ContentsLine>
+<ContentsLine>
+<Start name="免責事項"/>
+<Talk type="Message" centeringy="True" boundarycheck="True" path="">
+<Text>　本シナリオは現在公開されている\n　・MedievalFantasy系スキン\n　・Modern、School\n　に対応しています。\n</Text>
+</Talk>
+<Talk type="Message" centeringy="True" boundarycheck="True" path="">
+<Text>本シナリオにおける学園と現代の関係は、\n「つながる世界」に準じ、\n拠点に関するクーポン・ゴシップがある場合、\nOPに変化があります。\n</Text>
+</Talk>
+<Talk type="Message" centeringy="True" boundarycheck="True" path="">
+<Text>旧現代・学園の判別クーポンを所有し、\nスキン判別が確認できない場合は、\n[&amp;GSeeker-and-Detective&amp;W]で開始します。\n</Text>
+</Talk>
+<Talk type="Message" centeringy="True" boundarycheck="True" path="">
+<Text>スキン判別に対応していない、\nMedievalFantasy系スキンがありましたら\nご一報お願いします。\n</Text>
+</Talk>
+</ContentsLine>
+<ContentsLine>
+<Start name="check_Skin" comment="SkinTypeレベルで対象外がある場合の処理
+"/>
+<Check type="Variant">
+<Expression>@"skincheck\Py\SkinType" = "ScienceFiction" or
+@"skincheck\Py\SkinType" = "Monster" or 
+@"skincheck\Py\SkinType" = "Oedo"
+</Expression>
+</Check>
+<Talk type="Message" centeringy="True" boundarycheck="True" path="">
+<Text>\n残念ですが使用中のスキンは[@skincheck\\Py\\SkinType@]\nのため対応していません。\n対応する別の拠点を使用してください\n</Text>
+</Talk>
+<End complete="False"/>
+</ContentsLine>
+<ContentsLine>
+<Start name="check_人数" comment="人数指定がある場合に設定
+"/>
+<Set type="Variant" variant="skincheck\Py\PT人数">
+<Expression>PARTYNUMBER()</Expression>
+</Set>
+<Set type="Variant" step="skincheck\Py\PT人数">
+<Expression>PARTYNUMBER()</Expression>
+</Set>
+<Branch type="Variant">
+<Expression>@"skincheck\Py\PT人数" >= 3</Expression>
+<Contents>
+<ContentsLine>
+<Talk type="Message" name="○" boundarycheck="True" path="">
+<Text/>
+</Talk>
+<Set type="Flag" flag="skincheck\人数指定" value="True"/>
+</ContentsLine>
+<Talk type="Message" name="×" boundarycheck="True" path="">
+<Text>本シナリオは、\n3人以上のチームで開始してください。\n</Text>
+<Contents>
+<ContentsLine>
+<Talk type="Message" name="この人数がベストなんですよ！" boundarycheck="True" path="">
+<Text>仕方がないですね・・・。</Text>
+</Talk>
+<Set type="Flag" flag="skincheck\人数指定" value="True"/>
+</ContentsLine>
+<End name="はい、わかりました" complete="False"/>
+</Contents>
+</Talk>
+</Contents>
+</Branch>
+</ContentsLine>
+<ContentsLine>
+<Start name="周回処理" comment="Pyの場合、消印つき終了(条件付き)で使用可能
+各ED処理時に「敗北処理」を挟むと、消印時初期化が発生する
+"/>
+<Branch type="Step" step="02.playRecord\周回" value="1"/>
+<Branch type="Step" name="○" step="02.playRecord\ED既読数" value="6">
+<Contents>
+<Set type="Flag" name="×" flag="skincheck\リトライ" value="True"/>
+<ContentsLine>
+<Talk type="Message" name="○" centeringy="True" boundarycheck="True" path="">
+<Text>おや？\n全ての結末を見ていますね。\n</Text>
+</Talk>
+<Link type="Start" link="コンプリートorHappy達成得点付与"/>
+</ContentsLine>
+</Contents>
+</Branch>
+</ContentsLine>
+<ContentsLine>
+<Start name="コンプリートorHappy達成得点付与" comment="HappyEDがあるシナリオのみ
+"/>
+<Play type="Sound" path="システム・回避.wav" channel="0" volume="100" loopcount="1" fadein="0"/>
+<Call type="Start" call="配布個数"/>
+<Get type="Gossip" gossip="LiM_06.Reci-Cook：chocolateforEveryone's"/>
+<Talk type="Message" centeringx="True" centeringy="True" boundarycheck="True" path="">
+<Text>特典配布したぞ\n</Text>
+</Talk>
+<End complete="True"/>
+</ContentsLine>
+<ContentsLine>
+<Start name="配布個数" comment="消耗品の場合人数に合わせて配布
+"/>
+<Branch type="MultiStep" step="skincheck\Py\PT人数">
+<Contents>
+<Wait name="0" value="10"/>
+<ContentsLine>
+<Get type="Item" name="1" id="1" targets="Backpack" number="1"/>
+<Get type="Item" id="2" targets="Backpack" number="1"/>
+<Get type="Item" id="3" targets="Backpack" number="1"/>
+<Get type="Item" id="4" targets="Backpack" number="1"/>
+<Get type="Item" id="5" targets="Backpack" number="1"/>
+</ContentsLine>
+<ContentsLine>
+<Get type="Item" name="2" id="1" targets="Backpack" number="2"/>
+<Get type="Item" id="2" targets="Backpack" number="2"/>
+<Get type="Item" id="3" targets="Backpack" number="2"/>
+<Get type="Item" id="4" targets="Backpack" number="2"/>
+<Get type="Item" id="5" targets="Backpack" number="1"/>
+</ContentsLine>
+<ContentsLine>
+<Get type="Item" name="3" id="1" targets="Backpack" number="3"/>
+<Get type="Item" id="2" targets="Backpack" number="3"/>
+<Get type="Item" id="3" targets="Backpack" number="3"/>
+<Get type="Item" id="4" targets="Backpack" number="3"/>
+<Get type="Item" id="5" targets="Backpack" number="1"/>
+</ContentsLine>
+<ContentsLine>
+<Get type="Item" name="4" id="1" targets="Backpack" number="4"/>
+<Get type="Item" id="2" targets="Backpack" number="4"/>
+<Get type="Item" id="3" targets="Backpack" number="4"/>
+<Get type="Item" id="4" targets="Backpack" number="4"/>
+<Get type="Item" id="5" targets="Backpack" number="2"/>
+</ContentsLine>
+<ContentsLine>
+<Get type="Item" name="5" id="1" targets="Backpack" number="5"/>
+<Get type="Item" id="2" targets="Backpack" number="5"/>
+<Get type="Item" id="3" targets="Backpack" number="5"/>
+<Get type="Item" id="4" targets="Backpack" number="5"/>
+<Get type="Item" id="5" targets="Backpack" number="2"/>
+</ContentsLine>
+<ContentsLine>
+<Get type="Item" name="6" id="1" targets="Backpack" number="6"/>
+<Get type="Item" id="2" targets="Backpack" number="6"/>
+<Get type="Item" id="3" targets="Backpack" number="6"/>
+<Get type="Item" id="4" targets="Backpack" number="6"/>
+<Get type="Item" id="5" targets="Backpack" number="2"/>
+</ContentsLine>
+</Contents>
+</Branch>
+</ContentsLine>
+</Contents>
+</Event>
+</Events>
+</Area>
